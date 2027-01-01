@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking Flow Demo — Book in Under a Minute, No Phone Tag | Omnica</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <p class="eyebrow">Omnica demo · Fictional business · Simulated booking</p>
+    <h1>Book in under a minute.<br><span>No phone tag.</span></h1>
+    <p class="lede">This is the booking flow your customers could use on your site — pick a service, grab a real-looking time slot, leave details, done. The business below is fictional and <strong>nothing is sent or stored</strong>; it is a working demo of the experience.</p>
+  </header>
+
+  <section class="shell" aria-label="Booking demo">
+    <div class="shell-head">
+      <div>
+        <p class="biz">Willow &amp; Sage Studio</p>
+        <p class="biz-sub">Fictional demo business · Example services &amp; prices</p>
+      </div>
+      <span class="sim-badge">Simulated — no real booking</span>
+    </div>
+
+    <ol class="stepper" id="stepper" aria-label="Booking progress">
+      <li class="step is-current" data-step-dot="1"><span class="dot" aria-hidden="true">1</span><span class="step-name">Service</span></li>
+      <li class="step" data-step-dot="2"><span class="dot" aria-hidden="true">2</span><span class="step-name">Date &amp; time</span></li>
+      <li class="step" data-step-dot="3"><span class="dot" aria-hidden="true">3</span><span class="step-name">Your details</span></li>
+      <li class="step" data-step-dot="4"><span class="dot" aria-hidden="true">4</span><span class="step-name">Confirmed</span></li>
+    </ol>
+    <div class="progress" role="progressbar" id="progressBar" aria-label="Booking progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <section class="panel is-active" id="panel1" aria-labelledby="h1step">
+      <h2 id="h1step" tabindex="-1">What would you like to book?</h2>
+      <div class="services" role="radiogroup" aria-label="Choose a service">
+        <button type="button" class="service" role="radio" aria-checked="false" data-service="Signature Facial" data-mins="60" data-price="85">
+          <span class="service-top"><strong>Signature Facial</strong><span class="price">$85*</span></span>
+          <span class="service-meta">60 minutes · Example price</span>
+          <span class="service-desc">Cleanse, exfoliate, mask and a scalp massage to finish.</span>
+        </button>
+        <button type="button" class="service" role="radio" aria-checked="false" data-service="Deep Tissue Massage" data-mins="90" data-price="120">
+          <span class="service-top"><strong>Deep Tissue Massage</strong><span class="price">$120*</span></span>
+          <span class="service-meta">90 minutes · Example price</span>
+          <span class="service-desc">Slow, focused pressure for shoulders, back and hips.</span>
+        </button>
+        <button type="button" class="service" role="radio" aria-checked="false" data-service="Express Refresh" data-mins="30" data-price="45">
+          <span class="service-top"><strong>Express Refresh</strong><span class="price">$45*</span></span>
+          <span class="service-meta">30 minutes · Example price</span>
+          <span class="service-desc">A lunch-break reset: neck, shoulders and a hot towel.</span>
+        </button>
+        <button type="button" class="service" role="radio" aria-checked="false" data-service="Full Reset Ritual" data-mins="120" data-price="165">
+          <span class="service-top"><strong>Full Reset Ritual</strong><span class="price">$165*</span></span>
+          <span class="service-meta">120 minutes · Example price</span>
+          <span class="service-desc">Massage, facial and foot soak, back to back. The works.</span>
+        </button>
+      </div>
+      <p class="error" id="err1" role="alert"></p>
+      <div class="nav"><span></span><button type="button" class="btn primary" id="toStep2">Choose a time →</button></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="panel" id="panel2" aria-labelledby="h2step" hidden>
+      <h2 id="h2step" tabindex="-1">Pick a day &amp; time</h2>
+      <p class="hint">Next 7 days, generated live in your browser. Greyed-out times show how taken slots would look — in your version they would come from your real calendar.</p>
+      <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+      <h3 class="slots-title" id="slotsTitle">Times</h3>
+      <div class="slots" id="slots" role="group" aria-label="Choose a time"></div>
+      <p class="error" id="err2" role="alert"></p>
+      <div class="nav">
+        <button type="button" class="btn ghost" data-back="1">← Back</button>
+        <button type="button" class="btn primary" id="toStep3">Your details →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="panel" id="panel3" aria-labelledby="h3step" hidden>
+      <h2 id="h3step" tabindex="-1">Almost done — your details</h2>
+      <div class="summary-mini" id="summaryMini" aria-live="polite"></div>
+      <form id="detailsForm" novalidate>
+        <label for="fName">Your name <span aria-hidden="true">*</span></label>
+        <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Ellis" aria-describedby="errName">
+        <p class="field-error" id="errName" role="alert"></p>
+
+        <div class="two">
+          <div>
+            <label for="fEmail">Email</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="errContact">
+          </div>
+          <div>
+            <label for="fPhone">or phone</label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 010-2030" aria-describedby="errContact">
+          </div>
+        </div>
+        <p class="hint">Give us at least one way to reach you — email or phone. In this demo, neither is sent anywhere.</p>
+        <p class="field-error" id="errContact" role="alert"></p>
+
+        <label for="fNotes">Anything we should know? <span class="optional">(optional)</span></label>
+        <textarea id="fNotes" name="notes" rows="3" maxlength="300" placeholder="Allergies, pressure preference, parking questions…"></textarea>
+        <p class="hint"><span id="notesCount">0</span>/300 characters</p>
+
+        <div class="nav">
+          <button type="button" class="btn ghost" data-back="2">← Back</button>
+          <button type="submit" class="btn primary">Confirm simulated booking ✓</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="panel" id="panel4" aria-labelledby="h4step" hidden>
+      <div class="confirm-badge" aria-hidden="true">✓</div>
+      <h2 id="h4step" tabindex="-1">You are booked — in the demo, at least.</h2>
+      <p class="sim-note"><strong>Simulated confirmation.</strong> No real booking was sent, stored, or emailed. In your live version, this is where your customer gets a real confirmation and you get the appointment on your calendar.</p>
+      <dl class="confirm-list" id="confirmList"></dl>
+      <p class="ref-line">Demo reference code: <strong id="refCode">—</strong></p>
+      <div class="edit-row" aria-label="Edit your booking">
+        <button type="button" class="btn ghost small" data-edit="1">Edit service</button>
+        <button type="button" class="btn ghost small" data-edit="2">Edit date &amp; time</button>
+        <button type="button" class="btn ghost small" data-edit="3">Edit details</button>
+      </div>
+      <div class="nav">
+        <button type="button" class="btn ghost" id="startOver">↺ Start over</button>
+        <a class="btn primary" href="mailto:asearerdev@gmail.com?subject=I%20want%20the%20%24199%20Booking%2FQuote%20Upgrade%20on%20my%20site">Want this on your site? $199 →</a>
+      </div>
+    </section>
+  </section>
+
+  <section class="sell" aria-labelledby="sellTitle">
+    <h2 id="sellTitle">Booking/Quote Upgrade — $199, priced in the open.</h2>
+    <p>Add a flow like this to your site so customers book themselves instead of playing phone tag. Pair it with a Campaign Landing Page for <strong>$249</strong> ($149 bundle) — and that $249 is credited toward a full site within 90 days. Clear pricing, no surprises.</p>
+    <a class="sell-btn" href="mailto:asearerdev@gmail.com?subject=I%20want%20the%20%24199%20Booking%2FQuote%20Upgrade">Get my booking flow →</a>
+    <p class="sell-fine">Once your project and payment are approved and accepted, your build starts immediately — we minimize wait times to maximize satisfaction and delivery.</p>
+    <p class="sell-fine">asearerdev@gmail.com · Omnica — omni, we can build anything. *Example prices for a fictional business.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Demo by Omnica for CodePen @asearer. Willow &amp; Sage Studio is fictional; services, prices and availability are examples generated in your browser. Nothing you type here is sent or stored.</p>
+  </footer>
+</main>
+<div class="omnica-brand-strip"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#F7F0DD"/><circle cx="50" cy="50" r="33" fill="none" stroke="#0E4D2E" stroke-width="4.3"/><text x="50" y="62.5" text-anchor="middle" font-family="Georgia,serif" font-size="37.0" font-weight="700" fill="#0E4D2E">O</text><circle cx="50.0" cy="17.0" r="5.6" fill="#E39A2D"/><circle cx="21.4" cy="66.5" r="5.6" fill="#E39A2D"/><circle cx="78.6" cy="66.5" r="5.6" fill="#E39A2D"/></svg><span><strong>Omnica</strong> by Alonza Searer — omni, we can build anything · <a href="mailto:asearerdev@gmail.com">asearerdev@gmail.com</a></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>

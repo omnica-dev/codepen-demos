@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Page, Two Ways to Sell It — Landing Page A/B Toggle | Omnica Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <p class="kicker"><span>Omnica demo</span><span aria-hidden="true">✦</span><span>Fictional business</span><span aria-hidden="true">✦</span><span>No real results claimed</span></p>
+    <h1>One page,<br><em>two ways</em> to sell it.</h1>
+    <p class="lede">The same fictional cleaning offer — <strong>BrightNest Cleaning</strong>, invented for this demo — written two ways. Flip between them, compare them side by side, and tap any annotation to see exactly what changed and why it might matter.</p>
+  </header>
+
+  <section class="controls" aria-label="Compare variants">
+    <div class="segmented" role="group" aria-label="Which variant to show">
+      <button type="button" class="seg" data-mode="a" aria-pressed="false">Variant A</button>
+      <button type="button" class="seg is-on" data-mode="both" aria-pressed="true">Side by side</button>
+      <button type="button" class="seg" data-mode="b" aria-pressed="false">Variant B</button>
+    </div>
+    <p class="controls-note" id="modeNote" aria-live="polite">Showing both variants. On a narrow screen they stack.</p>
+  </section>
+
+  <div class="stage" id="stage" data-mode="both">
+    <!-- ============ VARIANT A ============ -->
+    <article class="variant variant-a" id="variantA" aria-labelledby="labelA">
+      <p class="variant-tag tag-a" id="labelA">Variant A · The friendly one</p>
+      <div class="mock mock-a">
+        <p class="mock-brand">BrightNest <span>Cleaning Co.</span></p>
+        <h2 data-part="headline">A clean home, without giving up your weekend.</h2>
+        <p class="mock-sub" data-part="offer">We bring the supplies, the checklist, and the elbow grease. You come home to calm.</p>
+        <ul class="mock-list">
+          <li>Kitchens &amp; bathrooms deep-cleaned</li>
+          <li>Floors, dusting &amp; mirrors included</li>
+          <li>Same friendly cleaner each visit*</li>
+        </ul>
+        <button type="button" class="mock-cta cta-a" data-part="cta" data-vote="a">Get my quote</button>
+        <p class="mock-fine" data-part="proof">*Example copy. Placeholder proof would sit down here — e.g. “★★★★★ — placeholder review, not a real customer.”</p>
+      </div>
+      <div class="meter" aria-live="polite">
+        <div class="meter-head"><span>Simulated interest — A</span><strong id="pctA">—</strong></div>
+        <div class="meter-track" role="img" aria-label="Simulated interest bar for variant A" id="barWrapA"><div class="meter-fill fill-a" id="barA"></div></div>
+        <p class="meter-note"><span id="countA">0</span> simulated clicks in this demo session</p>
+      </div>
+    </article>
+
+    <!-- ============ VARIANT B ============ -->
+    <article class="variant variant-b" id="variantB" aria-labelledby="labelB">
+      <p class="variant-tag tag-b" id="labelB">Variant B · The specific one</p>
+      <div class="mock mock-b">
+        <p class="mock-brand">BrightNest <span>Cleaning Co.</span></p>
+        <p class="mock-proof-top" data-part="proof">★★★★★ <span>Placeholder proof, up top — your real reviews would go here.</span></p>
+        <h2 data-part="headline">Book a 2-hour clean today. Example flat price: from $119.</h2>
+        <p class="mock-sub" data-part="offer">Pick a time in 60 seconds. No phone tag, no vague “call for pricing” — the number is on the page.</p>
+        <ul class="mock-list">
+          <li>Flat example price before you book</li>
+          <li>Re-clean promise*</li>
+          <li>Reschedule free up to 24 hours ahead*</li>
+        </ul>
+        <button type="button" class="mock-cta cta-b" data-part="cta" data-vote="b">Check my price — 60 seconds</button>
+        <p class="mock-fine">*Example terms for a fictional business. Your real guarantee and policies would replace these.</p>
+      </div>
+      <div class="meter" aria-live="polite">
+        <div class="meter-head"><span>Simulated interest — B</span><strong id="pctB">—</strong></div>
+        <div class="meter-track" role="img" aria-label="Simulated interest bar for variant B" id="barWrapB"><div class="meter-fill fill-b" id="barB"></div></div>
+        <p class="meter-note"><span id="countB">0</span> simulated clicks in this demo session</p>
+      </div>
+    </article>
+  </div>
+
+  <section class="annotations" aria-labelledby="annoTitle">
+    <h2 id="annoTitle">What changed? <span>Tap one to spotlight it.</span></h2>
+    <div class="anno-grid" role="group" aria-label="Annotations">
+      <button type="button" class="anno" data-spot="headline" aria-pressed="false">
+        <strong>1 · Headline</strong>
+        <span>A sells a feeling (“your weekend”). B sells a fact: time, action, and an example price. Feelings warm people up; specifics help them decide.</span>
+      </button>
+      <button type="button" class="anno" data-spot="proof" aria-pressed="false">
+        <strong>2 · Proof placement</strong>
+        <span>A buries placeholder proof at the bottom. B puts it above the headline, where a nervous first-time visitor sees it before they bounce.</span>
+      </button>
+      <button type="button" class="anno" data-spot="cta" aria-pressed="false">
+        <strong>3 · Call to action</strong>
+        <span>“Get my quote” asks for commitment with no time cue. “Check my price — 60 seconds” says what happens next and how long it takes.</span>
+      </button>
+      <button type="button" class="anno" data-spot="offer" aria-pressed="false">
+        <strong>4 · The offer</strong>
+        <span>A describes effort (“elbow grease”). B removes friction: price up front, no phone tag. Same service — different reasons to say yes.</span>
+      </button>
+    </div>
+    <p class="anno-status" id="annoStatus" aria-live="polite">Nothing spotlighted yet. Neither variant is “the winner” — that is what a real test on real traffic would tell you.</p>
+    <div class="meter-actions">
+      <button type="button" class="text-btn" id="resetMeter">Reset simulated meter</button>
+      <p><strong>Simulated meter, honestly labeled:</strong> it only counts clicks you make on the two mock buttons above, in this session. It is not traffic data, not a test result, and not a claim about any real business.</p>
+    </div>
+  </section>
+
+  <section class="sell" aria-labelledby="sellTitle">
+    <div>
+      <p class="sell-eyebrow">Want this test on your offer?</p>
+      <h2 id="sellTitle">Campaign Landing Page — $249. Add the A/B Variant — $129.</h2>
+      <p>One focused page built around one offer, priced in the open. Bundle it with a campaign for <strong>$149</strong>, and your $249 landing page is <strong>credited toward a full site within 90 days</strong>. No surprises, no secrets — that is the Omnica way.</p>
+    </div>
+    <div class="sell-actions">
+      <a class="sell-btn" href="mailto:asearerdev@gmail.com?subject=I%20want%20a%20%24249%20Campaign%20Landing%20Page%20with%20an%20A%2FB%20variant">Start my landing page →</a>
+      <a class="sell-link" href="mailto:asearerdev@gmail.com?subject=Question%20about%20the%20%24129%20A%2FB%20Variant">Just the $129 A/B Variant? Ask here</a>
+      <p class="sell-fine">Once your project and payment are approved and accepted, your build starts immediately — we minimize wait times to maximize satisfaction and delivery.</p>
+      <p class="sell-fine">asearerdev@gmail.com · Omnica — omni, we can build anything.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Demo by Omnica for CodePen @asearer. BrightNest Cleaning is fictional; all prices, proof and terms on the mock pages are labeled examples/placeholders. Nothing here is sent or stored.</p>
+  </footer>
+</main>
+<div class="omnica-brand-strip"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#F7F0DD"/><circle cx="50" cy="50" r="33" fill="none" stroke="#0E4D2E" stroke-width="4.3"/><text x="50" y="62.5" text-anchor="middle" font-family="Georgia,serif" font-size="37.0" font-weight="700" fill="#0E4D2E">O</text><circle cx="50.0" cy="17.0" r="5.6" fill="#E39A2D"/><circle cx="21.4" cy="66.5" r="5.6" fill="#E39A2D"/><circle cx="78.6" cy="66.5" r="5.6" fill="#E39A2D"/></svg><span><strong>Omnica</strong> by Alonza Searer — omni, we can build anything · <a href="mailto:asearerdev@gmail.com">asearerdev@gmail.com</a></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniSafe Security Check — Score Your Small-Business Website</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand"><span class="shield" aria-hidden="true">◆</span> OMNISAFE <span class="brand-sub">/ security console</span></div>
+    <span class="pill">Honest demo · nothing is scanned</span>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Small-business website check · 2 minutes</p>
+    <h1>How locked-down<br>is your website, <em>really?</em></h1>
+    <p class="lede">Answer ten plain-English questions. Get a live score and a fix list ordered by what matters most — no jargon, no scare tactics.</p>
+    <p class="no-scan" role="note"><strong>Plainly:</strong> this pen does <u>not</u> scan, visit, or test any real website. It only scores the answers you tap here. Nothing is sent or stored.</p>
+  </section>
+
+  <div class="layout">
+    <section class="panel score-panel" aria-label="Your score">
+      <div class="panel-head"><span>● LIVE SCORE</span><span id="answered">0 / 10 answered</span></div>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 180 180" role="img" aria-label="Security score ring">
+          <circle class="ring-track" cx="90" cy="90" r="78"></circle>
+          <circle class="ring-value" id="ringValue" cx="90" cy="90" r="78"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="score-num"><span id="scoreNum">—</span><small>/100</small></div>
+          <div class="score-grade" id="scoreGrade">Start answering →</div>
+        </div>
+      </div>
+      <div class="bar" aria-hidden="true"><div class="bar-fill" id="barFill"></div></div>
+      <div class="bar-scale" aria-hidden="true"><span>At risk</span><span>Getting there</span><span>Locked down</span></div>
+      <p class="score-note" id="scoreNote" aria-live="polite">Your score is weighted: the fixes that stop real break-ins count most.</p>
+      <div class="counts">
+        <div><strong class="c-green" id="countYes">0</strong><span>Yes</span></div>
+        <div><strong class="c-red" id="countNo">0</strong><span>No</span></div>
+        <div><strong class="c-amber" id="countUnsure">0</strong><span>Not sure</span></div>
+      </div>
+      <button class="btn ghost" id="resetBtn" type="button">↺ Reset answers</button>
+    </section>
+
+    <section aria-label="Security checklist">
+      <div id="questions"></div>
+
+      <section class="panel fixes" aria-label="Prioritized fix list">
+        <div class="panel-head"><span>▲ FIX FIRST — HIGHEST RISK AT THE TOP</span></div>
+        <div id="fixList" aria-live="polite">
+          <p class="empty">Answer a question and your prioritized fix list builds itself here.</p>
+        </div>
+      </section>
+
+      <section class="cta">
+        <h2>Want a human to look at the real thing?</h2>
+        <p>Omnica's <strong>Conversion Audit is $99</strong> — clear published pricing, no surprises. Or ask for an OmniSafe security review and we'll scope it plainly before you spend anything. Care plans run $49 / $79 / $99 per month if you'd rather we keep watch.</p>
+        <div class="cta-row">
+          <a class="btn primary" id="ctaMail" href="mailto:asearerdev@gmail.com?subject=OmniSafe%20security%20review">Email my score to Omnica →</a>
+          <button class="btn ghost light" id="copyBtn" type="button">Copy summary</button>
+        </div>
+        <p class="cta-note" id="copyNote">The email button pre-fills your score and top fixes. You review it before anything sends — this pen sends nothing itself.</p>
+        <p class="cta-note">Once your project and payment are approved and accepted, your build starts immediately — we minimize wait times to maximize satisfaction and delivery.</p>
+      </section>
+    </section>
+  </div>
+
+  <footer>
+    Built by Alonza Searer · Omnica (OmniMed · OmniManu · OmniTrack · <strong>OmniSafe</strong> · OmniAI · OmniFlow · R&amp;D) — 33 built, 29 on the roadmap.<br>
+    Campaign Landing Page $249 · Starter $499 · Business $749 · Tool/App $999+ · <a href="mailto:asearerdev@gmail.com">asearerdev@gmail.com</a>
+  </footer>
+</main>
+<div class="omnica-brand-strip"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#F7F0DD"/><circle cx="50" cy="50" r="33" fill="none" stroke="#0E4D2E" stroke-width="4.3"/><text x="50" y="62.5" text-anchor="middle" font-family="Georgia,serif" font-size="37.0" font-weight="700" fill="#0E4D2E">O</text><circle cx="50.0" cy="17.0" r="5.6" fill="#E39A2D"/><circle cx="21.4" cy="66.5" r="5.6" fill="#E39A2D"/><circle cx="78.6" cy="66.5" r="5.6" fill="#E39A2D"/></svg><span><strong>Omnica</strong> by Alonza Searer — omni, we can build anything · <a href="mailto:asearerdev@gmail.com">asearerdev@gmail.com</a></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tune the Dial, Find Omnica — ASR-FM Radio Universe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main class="wrap">
+<header class="top">
+<span class="callsign">◉ ASR—FM</span>
+<span class="top-note">broadcasting from somewhere in the universe</span>
+<button id="soundBtn" class="sound" type="button" aria-pressed="false">🔇 Sound: off</button>
+</header>
+<section class="hero">
+<p class="eyebrow">“Fascinated by radio and the universe.”</p>
+<h1>Tune the dial.<br>Find <em>Omnica.</em></h1>
+<p class="lede">Seven departments and one very clear price list are hiding in the static between 88 and 108&nbsp;MHz. Drag the knob, use your arrow keys, or slide — when a station locks in, you'll know.</p>
+</section>
+<section class="receiver" aria-label="Radio receiver">
+<div class="glass">
+<div class="readout-row">
+<div class="freq"><span id="freqNum">88.10</span><small>MHz · FM</small></div>
+<div class="lock" id="lockBadge" aria-live="polite">··· searching the static ···</div>
+<div class="signal" aria-label="Signal strength">
+<span class="signal-label">SIGNAL</span>
+<span class="bars" id="signalBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+<span class="signal-pct" id="signalPct">0%</span>
+</div>
+</div>
+<canvas id="scope" height="150" aria-label="Live waveform and spectrum display" role="img"></canvas>
+<div class="band" id="band" aria-hidden="true">
+<div class="needle" id="needle"></div>
+</div>
+<div class="band-scale" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+</div>
+<div class="controls">
+<div class="knob-zone">
+<div id="knob" class="knob" tabindex="0" role="slider" aria-label="Tuning dial. Use left and right arrow keys to tune."
+aria-valuemin="88" aria-valuemax="108" aria-valuenow="88.1" aria-valuetext="88.10 megahertz">
+<span class="knob-pointer" aria-hidden="true"></span>
+<span class="knob-cap" aria-hidden="true">TUNE</span>
+</div>
+<p class="hint">drag · scroll on knob · ← → keys</p>
+</div>
+<div class="slider-zone">
+<label for="freqSlider">Fine tuning</label>
+<input id="freqSlider" type="range" min="88" max="108" step="0.01" value="88.1"
+aria-label="Frequency in megahertz">
+<div class="presets" role="group" aria-label="Station presets">
+<span class="presets-label">PRESETS</span>
+<span id="presetBtns"></span>
+</div>
+<p class="hint">Presets jump straight there — or hunt through the static like it's 1974.</p>
+</div>
+</div>
+</section>
+<section class="station" id="stationCard" aria-live="polite" aria-label="Station now playing">
+<div class="station-static" id="stationStatic">
+<p class="static-big">▓▒░ STATIC ░▒▓</p>
+<p>No station locked. Sweep slowly — strong signals announce themselves in the meter before the card appears.</p>
+</div>
+<div class="station-live" id="stationLive" hidden>
+<div class="station-head">
+<span class="station-freq" id="stFreq">—</span>
+<span class="on-air">● ON AIR</span>
+</div>
+<h2 id="stName">—</h2>
+<p class="st-tag" id="stTag"></p>
+<ul id="stList"></ul>
+<a class="btn" id="stCta" href="mailto:asearerdev@gmail.com">Talk to this station →</a>
+</div>
+</section>
+<footer class="cta">
+<p class="cta-big">Omnica builds it — <em>all of it.</em></p>
+<p>33 built offerings · 29 on the roadmap · clear published pricing, no surprises:<br>
+Campaign Landing Page <strong>$249</strong> · Starter site <strong>$499</strong> · Business $749 · Tool/App $999+ · Care $49/$79/$99/mo · tools: 14-day pilot, then $49/mo/location.</p>
+<a class="btn big" href="mailto:asearerdev@gmail.com?subject=Omnica%20—%20I%20found%20you%20on%20the%20dial">asearerdev@gmail.com →</a>
+<p class="fine">Once your project and payment are approved and accepted, your build starts immediately — we minimize wait times to maximize satisfaction and delivery.</p>
+<p class="fine">A demo pen by Alonza Searer (@asearer) — software engineer, curious code monkey. No real radio waves were harmed; sound stays off until you turn it on, and nothing is sent or stored.</p>
+</footer>
+</main>
+<div class="omnica-brand-strip"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#F7F0DD"/><circle cx="50" cy="50" r="33" fill="none" stroke="#0E4D2E" stroke-width="4.3"/><text x="50" y="62.5" text-anchor="middle" font-family="Georgia,serif" font-size="37.0" font-weight="700" fill="#0E4D2E">O</text><circle cx="50.0" cy="17.0" r="5.6" fill="#E39A2D"/><circle cx="21.4" cy="66.5" r="5.6" fill="#E39A2D"/><circle cx="78.6" cy="66.5" r="5.6" fill="#E39A2D"/></svg><span><strong>Omnica</strong> by Alonza Searer — omni, we can build anything · <a href="mailto:asearerdev@gmail.com">asearerdev@gmail.com</a></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
