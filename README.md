@@ -1,5 +1,7 @@
 # CodePen Demos
 
+![Preview](docs/preview.svg)
+
 > Part of **Omnica** by Alonza Searer — *omni: we can build anything.*
 > Department: **Omnica** · Status: **Demo** · Visibility: **public**
 
