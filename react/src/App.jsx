@@ -6,6 +6,7 @@ import Explorer from './pages/Explorer.jsx';
 import Booking from './pages/Booking.jsx';
 import Pricing from './pages/Pricing.jsx';
 import { DepartmentsHub, DepartmentPage } from './pages/Departments.jsx';
+import ComponentGallery from './pages/ComponentGallery.jsx';
 
 // Hash routing: works on Vercel static hosting with no rewrites.
 // Routes: #/  #/radio  #/departments-explorer  #/booking  #/pricing
@@ -47,6 +48,7 @@ export default function App() {
   else if (route === '/departments-explorer') page = <Explorer />;
   else if (route === '/booking') page = <Booking />;
   else if (route === '/pricing') page = <Pricing />;
+  else if (route === '/components') page = <ComponentGallery />;
   else if (route === '/departments') page = <DepartmentsHub />;
   else if (route.startsWith('/departments/')) page = <DepartmentPage slug={route.split('/')[2]} />;
   else page = <main className="wrap"><h1>Not found</h1><p><a href="#/">All demos →</a></p></main>;
