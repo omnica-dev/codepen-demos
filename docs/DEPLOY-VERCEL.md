@@ -37,3 +37,15 @@ Demo paths:
 - Static demo only: demo/sample data, simulated sending/payments where labeled. Do not enter real customer, patient, or payment data.
 - `.vercelignore` keeps tests/docs/tooling out of the deployment upload.
 - Contact: asearerdev@gmail.com
+
+## React Get Booked bundle
+The React app in `react/` now contains the full Get Booked bundle
+(`#/get-booked`, `#/booking`, `#/get-booked/trades`,
+`#/get-booked/cleaning`, `#/get-booked/landing`,
+`#/get-booked/checkout`, `#/get-booked/activity`).
+To deploy it as its own Vercel project (or flip this project after a
+preview): Root Directory `react`, Framework Preset **Vite**,
+Build Command `npm run build`, Output Directory `dist`.
+Hash routing means no rewrites are required. No env vars for the demo;
+Stripe/backend/email keys belong in Vercel env settings only when the
+live gates in `docs/GET-BOOKED.md` are cleared — never in the repo.

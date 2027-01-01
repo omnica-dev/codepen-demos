@@ -69,3 +69,30 @@ label{font-weight:600}.error{color:#b00020;font-weight:600}.hint{color:var(--mut
 .node.active{background:var(--amber);border-color:var(--amber);color:#3a2703}
 @media(prefers-reduced-motion:reduce){.progress-fill{transition:none}}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* Get Booked bundle */
+.gb-sim{background:#fdf3da;border:1px solid var(--amber);border-radius:12px;padding:.7rem 1rem}
+.gb-plan.featured{border:2px solid var(--amber)}
+.gb-per{font-size:1rem;color:var(--muted)}
+.gb-steps li{margin:.5rem 0;max-width:70ch}
+.gb-field{margin-bottom:.4rem}
+.gb-fieldset{border:1px solid #e3d9bd;border-radius:12px;margin:.8rem 0;padding:.6rem .9rem}
+.gb-fieldset legend{font-weight:700;padding:0 .4rem}
+.gb-stepper{display:flex;align-items:center;gap:.8rem;margin:.6rem 0}
+.gb-stepper span{font-weight:600;min-width:110px}
+.gb-stepper strong{font-size:1.2rem;min-width:2ch;text-align:center}
+.gb-toolbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:1rem 0}
+.gb-search{display:flex;flex-direction:column;gap:.2rem;margin-left:auto}
+.gb-search input{margin:0}
+.gb-records{list-style:none;padding:0;display:grid;gap:1rem}
+.gb-record-head{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.gb-record-head .muted{margin-left:auto}
+.gb-success{border:2px solid var(--pine)}
+.gb-preview{background:var(--cream);border:1px dashed var(--amber);border-radius:14px;padding:1.2rem;margin-top:.8rem}
+.gb-checklist{list-style:none;padding:0}.gb-checklist li{margin:.35rem 0}
+select{font:inherit;padding:.45rem;border:1px solid #c9bd97;border-radius:10px;background:#fff}
+input[type=search]{padding:.55rem;border:1px solid #c9bd97;border-radius:10px;font:inherit}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--pine);color:var(--cream);padding:.6rem 1rem;z-index:10}
+.skip-link:focus{left:0}
+@media(max-width:640px){.gb-search{margin-left:0;width:100%}.price{font-size:2rem}}

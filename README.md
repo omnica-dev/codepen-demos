@@ -25,6 +25,19 @@ Source mirror of the 9 live Omnica CodePen demos (wired project files: index.htm
 - Booking Flow, Kept Overload, Landing A/B, OmniSafe Check, Character Forge
 - Each pen links to its live /full/ demo
 
+## Get Booked bundle (React)
+
+`react/` contains the Get Booked bundle site integrating Booking Flow,
+Trades, Cleaning Quote and Landing Pages: `#/get-booked` hub,
+`#/booking`, `#/get-booked/trades`, `#/get-booked/cleaning`,
+`#/get-booked/landing`, simulated `#/get-booked/checkout`, and a local
+`#/get-booked/activity` lead inbox (localStorage, simulated
+sending/payments labeled). Pricing: landing $249 · bundle $449 ·
+starter $499 · business $749 · booking tool 14-day pilot then
+$49/mo/location · care $49/$79/$99/mo. See `docs/GET-BOOKED.md` for
+routes, verification, and live gates (Stripe, backend/auth, email/SMS,
+counsel). Contact: asearerdev@gmail.com.
+
 ## Status & honest labels
 
 This repository is labeled **Demo**. Prototype/Demo/simulated

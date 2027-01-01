@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { CTA, mailto } from '../components/shared.jsx';
+import { addRecord } from '../get-booked/lib.jsx';
 
 const BASES = [
   { name: 'Campaign Landing Page', value: 249, label: 'Campaign Landing Page — $249', small: 'One focused page built to convert. $149 as a bundle add-on with a site build.' },
@@ -75,7 +76,8 @@ export default function Pricing() {
           <ul className="breakdown">{lines.map(([k, v]) => <li key={k}><span>{k}</span><strong>{money(v)}</strong></li>)}</ul>
           <p className="muted">Tools: 14-day pilot, then $49/mo/location. Landing-page fee credited toward a full site upgrade within 90 days.</p>
           <p className="muted">Save with a bundle: <strong>Sell Online $549</strong> · <strong>Get Booked $449</strong> · <strong>Launch Complete $749</strong> — mention a bundle in your email and we’ll confirm the bundle price in writing before work starts.</p>
-          <a className="btn big" href={mailto(`My Omnica build: ${base.name}`, body)}>Start this build →</a>
+          <a className="btn big" href="#/get-booked/checkout" onClick={() => addRecord('Lead', `Pricing estimate — ${base.name}`, `Estimator: ${lines.map(([k, v]) => `${k} $${v}`).join(', ')}. One-time $${once}, monthly $${monthly}/mo. Simulated lead saved locally.`, { base: base.name, once, monthly })}>Start this build (simulated checkout) →</a>
+          <p><a href={mailto(`My Omnica build: ${base.name}`, body)}>Or email this exact package to asearerdev@gmail.com</a></p>
           <p className="muted">Once your project and payment are approved and accepted, your build starts immediately.</p>
           <p className="muted">Opens your email with this exact package prefilled. Nothing is sent until you hit send.</p>
         </aside>

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { CTA } from '../components/shared.jsx';
+import { addRecord, updateRecord } from '../get-booked/lib.jsx';
 
 const SERVICES = [
   { name: 'Signature Facial', mins: 60, price: 85 },
@@ -23,6 +24,10 @@ export default function Booking() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', notes: '' });
   const [errors, setErrors] = useState({});
   const [refCode, setRefCode] = useState('');
+  const [recordId, setRecordId] = useState('');
+  const [cancelled, setCancelled] = useState(false);
+  const [remind, setRemind] = useState(true);
+  const [busy, setBusy] = useState(false);
 
   const dates = useMemo(() => {
     const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -59,15 +64,24 @@ export default function Booking() {
     for (let i = 0; i < raw.length; i++) hash = ((hash << 5) - hash + raw.charCodeAt(i)) | 0;
     const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let code = '', n = Math.abs(hash);
     for (let j = 0; j < 6; j++) { code += chars[n % chars.length]; n = Math.floor(n / chars.length) + j * 7; }
-    setRefCode('DEMO-' + code);
-    setStep(4);
+    setBusy(true);
+    window.setTimeout(() => {
+      const rec = addRecord('Booking', `${service.name} — demo booking`,
+        `${name} booked ${service.name} (${service.mins} min, $${service.price} example) on ${fmtDay(date)} at ${time}. Ref DEMO-${code}. Simulated booking; reminder opt-in: ${remind ? 'yes' : 'no'}.`,
+        { service: service.name, date: date.toISOString(), time, contact: email || phone, remind });
+      setRecordId(rec.id);
+      setRefCode('DEMO-' + code);
+      setCancelled(false);
+      setBusy(false);
+      setStep(4);
+    }, 650);
   };
 
-  const startOver = () => { setService(null); setDayIndex(null); setTime(null); setForm({ name: '', email: '', phone: '', notes: '' }); setErrors({}); setStep(1); };
+  const startOver = () => { setRecordId(''); setCancelled(false); setService(null); setDayIndex(null); setTime(null); setForm({ name: '', email: '', phone: '', notes: '' }); setErrors({}); setStep(1); };
 
   return (
     <main className="wrap">
-      <p className="eyebrow">Omnica · Booking demo (simulated)</p>
+      <p className="eyebrow">Omnica · Get Booked · Booking Flow (simulated)</p>
       <h1>Book in under a minute.<br /><span>No phone tag.</span></h1>
       <ol className="stepper" aria-label="Booking progress">
         {[1, 2, 3, 4].map((n) => (
@@ -152,13 +166,15 @@ export default function Booking() {
             <input id="fPhone" type="tel" autoComplete="tel" placeholder="(555) 010-2030" value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })} />
             {errors.contact && <p className="error" role="alert">{errors.contact}</p>}
+            <label className="check"><input type="checkbox" checked={remind} onChange={(e) => setRemind(e.target.checked)} />
+              <span>Send me a reminder <small>Simulated in this demo; live reminders use email/SMS with consent.</small></span></label>
             <label htmlFor="fNotes">Anything we should know? <span className="muted">(optional)</span></label>
             <textarea id="fNotes" rows="3" maxLength="300" placeholder="Allergies, pressure preference, parking questions…" value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })} />
             <p className="hint">{form.notes.length}/300 characters</p>
             <div className="nav">
               <button type="button" className="btn ghost" onClick={() => setStep(2)}>← Back</button>
-              <button type="submit" className="btn primary">Confirm simulated booking ✓</button>
+              <button type="submit" className="btn primary" disabled={busy} aria-busy={busy}>{busy ? 'Confirming (simulated)…' : 'Confirm simulated booking ✓'}</button>
             </div>
           </form>
         </section>
@@ -166,7 +182,7 @@ export default function Booking() {
 
       {step === 4 && (
         <section className="card" aria-labelledby="h4step">
-          <h2 id="h4step">You are booked — in the demo, at least.</h2>
+          <h2 id="h4step">{cancelled ? 'Booking cancelled (demo).' : 'You are booked — in the demo, at least.'}</h2>
           <dl className="confirm-list">
             <div><dt>Service</dt><dd>{service.name}</dd></div>
             <div><dt>When</dt><dd>{fmtDay(date)} at {time}</dd></div>
@@ -178,11 +194,13 @@ export default function Booking() {
             {form.notes.trim() && <div><dt>Notes</dt><dd>{form.notes.trim()}</dd></div>}
           </dl>
           <p>Demo reference code: <strong>{refCode}</strong></p>
-          <p className="fine">Simulated booking — nothing was sent or stored. In a live version this comes from the business’s actual schedule.</p>
+          <p className="fine">Simulated booking — nothing was sent. It is saved in this browser under <a href="#/get-booked/activity">My Activity</a>; in a live version availability comes from the business’s actual schedule.</p>
           <div className="nav">
             <button type="button" className="btn ghost" onClick={() => setStep(1)}>Edit service</button>
             <button type="button" className="btn ghost" onClick={() => setStep(2)}>Edit date &amp; time</button>
             <button type="button" className="btn ghost" onClick={() => setStep(3)}>Edit details</button>
+            {!cancelled && <button type="button" className="btn ghost" onClick={() => { if (recordId) updateRecord(recordId, { status: 'Cancelled' }); setCancelled(true); }}>Cancel booking</button>}
+            <a className="btn ghost" href="#/get-booked/activity">My Activity</a>
             <button type="button" className="btn ghost" onClick={startOver}>↺ Start over</button>
           </div>
         </section>

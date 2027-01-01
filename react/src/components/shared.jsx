@@ -19,7 +19,7 @@ export function Brand() {
 }
 
 export function DemoNav({ route }) {
-  const links = [['/', 'All demos'], ['/radio', 'Radio Universe'], ['/departments-explorer', 'Seven Departments'], ['/booking', 'Booking Flow'], ['/pricing', 'Pricing Estimator'], ['/departments', 'Departments']];
+  const links = [['/', 'All demos'], ['/get-booked', 'Get Booked'], ['/booking', 'Booking Flow'], ['/get-booked/trades', 'Trades'], ['/get-booked/cleaning', 'Cleaning Quote'], ['/get-booked/landing', 'Landing Pages'], ['/pricing', 'Pricing'], ['/get-booked/activity', 'My Activity'], ['/radio', 'Radio Universe'], ['/departments', 'Departments']];
   return (
     <nav className="demo-nav" aria-label="Omnica live demos">
       {links.map(([href, label]) => (
