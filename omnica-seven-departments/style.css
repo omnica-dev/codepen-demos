@@ -32,3 +32,15 @@ footer{margin-top:26px;color:#9fb8ad;font-size:.92rem}
 .omnica-brand-strip strong{font-family:Georgia,serif;font-size:1.05rem}
 .omnica-brand-strip a{color:#E39A2D;font-weight:700}
 .custom-ask-line{max-width:900px;margin:22px auto;padding:16px 20px;border:1px solid #E39A2D;border-radius:14px;background:#0E4D2E;color:#F7F0DD;font-family:Arial,Helvetica,sans-serif;text-align:center}.custom-ask-line a{color:#E39A2D;font-weight:700}
+
+/* Omnica conversion layer (top-performer build-out 2027-01-01) */
+.omnica-convert{max-width:960px;margin:28px auto;padding:24px;background:#FFF8E7;color:#0E4D2E;border:3px solid #E39A2D;border-radius:18px;font-family:system-ui,sans-serif;text-align:center}
+.omnica-convert h2{margin:0 0 8px;font-size:clamp(1.3rem,3.5vw,1.9rem)}
+.omnica-convert p{margin:6px auto;max-width:62ch}
+.omnica-convert .omnica-cta{display:inline-block;margin-top:14px;background:#0E4D2E;color:#FFF8E7;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:999px}
+.omnica-convert .omnica-cta:hover,.omnica-convert .omnica-cta:focus-visible{background:#E39A2D;color:#0E4D2E;outline:3px solid #0E4D2E;outline-offset:2px}
+.omnica-convert .omnica-note{font-size:.88rem;opacity:.85}
+.omnica-demo-nav{max-width:960px;margin:0 auto 28px;padding:0 16px;font-family:system-ui,sans-serif;text-align:center}
+.omnica-demo-nav a{display:inline-block;margin:4px;padding:8px 14px;border:2px solid #E39A2D;border-radius:999px;color:inherit;text-decoration:none;font-weight:700}
+.omnica-demo-nav a:focus-visible{outline:3px solid #E39A2D;outline-offset:2px}
+@media(max-width:560px){.omnica-convert{margin:20px 12px;padding:18px}.omnica-convert .omnica-cta{display:block}}
