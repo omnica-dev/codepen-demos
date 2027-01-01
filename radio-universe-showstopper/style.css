@@ -102,3 +102,5 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .omnica-demo-nav a{display:inline-block;margin:4px;padding:8px 14px;border:2px solid #E39A2D;border-radius:999px;color:inherit;text-decoration:none;font-weight:700}
 .omnica-demo-nav a:focus-visible{outline:3px solid #E39A2D;outline-offset:2px}
 @media(max-width:560px){.omnica-convert{margin:20px 12px;padding:18px}.omnica-convert .omnica-cta{display:block}}
+
+.dept-link-wrap{margin:14px 0 6px}.dept-btn{display:inline-block;font-size:1.05rem;padding:14px 22px;border:2px solid #E39A2D;background:rgba(227,154,45,.18);border-radius:999px;font-weight:800;text-decoration:none}.dept-btn:hover,.dept-btn:focus-visible{background:#E39A2D;color:#0E4D2E}

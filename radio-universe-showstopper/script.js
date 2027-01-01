@@ -1,16 +1,16 @@
-const STATIONS=[{f:88.7,name:'OmniMed',tag:'Software for care — clinics, home health, and appointments that do not fall through the cracks.',
+const STATIONS=[{f:88.7,name:'OmniMed',slug:'omnimed',tag:'Software for care — clinics, home health, and appointments that do not fall through the cracks.',
 list:['Secure visit&telehealth tools','Appointment reminders that actually land','Care-team scheduling&visit proof'] },
-{ f:91.3, name:'OmniManu', tag:'For makers and manufacturers:quote faster,track jobs,ditch the spreadsheet pile.',
+{ f:91.3, name:'OmniManu',slug:'omnimanu', tag:'For makers and manufacturers:quote faster,track jobs,ditch the spreadsheet pile.',
 list:['Instant quote calculators','Job&work-order tracking','Inventory&asset checklists'] },
-{ f:94.1, name:'OmniTrack', tag:'Assets,vendors,invoices and obligations — tracked before they bite.',
+{ f:94.1, name:'OmniTrack',slug:'omnitrack', tag:'Assets,vendors,invoices and obligations — tracked before they bite.',
 list:['Asset&equipment tracking','Vendor&agreement trackers','Invoice follow-up that chases itself'] },
-{ f:96.5, name:'OmniSafe', tag:'Security for small teams:see your exposure,fix what matters first.Authorized-scope only.',
+{ f:96.5, name:'OmniSafe',slug:'omnisafe', tag:'Security for small teams:see your exposure,fix what matters first.Authorized-scope only.',
 list:['Exposure&vulnerability reporting','Hardening checklists,human-approved','Audit-ready activity logs'] },
-{ f:99.3, name:'OmniAI', tag:'Practical AI that answers,drafts,sorts and summarizes — a human approves what sends.',
+{ f:99.3, name:'OmniAI',slug:'omniai', tag:'Practical AI that answers,drafts,sorts and summarizes — a human approves what sends.',
 list:['Support&sales assistant clusters','Lead triage&follow-up drafts','Inbox&document summarizers'] },
-{ f:101.7, name:'OmniFlow', tag:'Workflow and data plumbing(flagship OmniData)so your tools stop fighting.',
+{ f:101.7, name:'OmniFlow',slug:'omniflow', tag:'Workflow and data plumbing(flagship OmniData)so your tools stop fighting.',
 list:['Booking&intake flows','Dashboards that stay current','Automations between apps you own'] },
-{ f:104.9, name:'R&D', tag:'The lab:tomorrow\u2019s Omnica products with pilot partners — 29 on the roadmap.',list:['Pilot programs for upcoming tools','Roadmap previews, early pricing','Help shape what ships next']},{f:107.1,name:'The Price List',tag:'Clear published pricing, no surprises — customers hate surprises, so do we.',list:['Landing Page $249 · Starter $499','Business $749 · Tool/App $999+','Care $49/$79/$99/mo · 14-day tool pilots']}];
+{ f:104.9, name:'R&D',slug:'rnd', tag:'The lab:tomorrow\u2019s Omnica products with pilot partners — 29 on the roadmap.',list:['Pilot programs for upcoming tools','Roadmap previews, early pricing','Help shape what ships next']},{f:107.1,name:'The Price List',tag:'Clear published pricing, no surprises — customers hate surprises, so do we.',list:['Landing Page $249 · Starter $499','Business $749 · Tool/App $999+','Care $49/$79/$99/mo · 14-day tool pilots']}];
 const MIN=88,MAX=108,LOCK=0.8;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=id=>document.getElementById(id);
 let freq=88.1,signal=0,locked=null,phase=0;const band=$('band'),marks=[];STATIONS.forEach(s=>{const m=document.createElement('span');
 m.className='station-mark';m.style.left=((s.f-MIN)/(MAX-MIN)*100)+'%';band.appendChild(m);marks.push(m);const b=document.createElement('button');
@@ -33,6 +33,7 @@ if(nowLocked){badge.textContent='◉ LOCKED — '+nowLocked.name+' '+nowLocked.f
 showStation(locked);}updateAudio();}function showStation(s){$('stationStatic').hidden=!!s;const live=$('stationLive');
 live.hidden=!s;if(!s)return;$('stFreq').textContent=s.f.toFixed(1)+' FM';$('stName').textContent=s.name;$('stTag').textContent=s.tag;
 $('stList').innerHTML=s.list.map(x=>'<li>'+x+'</li>').join('');const cta=$('stCta');cta.textContent=s.name==='R&D'?'Join the R&D pilot waitlist →':s.name==='The Price List'?'Start with a $249 landing page →':'Talk to '+s.name+' →';
+const dept=$('stDept');if(s.slug){dept.hidden=false;dept.href='../departments/'+s.slug+'/';dept.textContent='Visit '+s.name+' — products, demos & pricing →';}else{dept.hidden=false;dept.href='../departments/';dept.textContent='Browse all seven departments →';}
 cta.href='mailto:asearerdev@gmail.com?subject='+encodeURIComponent(s.name==='R&D'?'R&D pilot waitlist':'Omnica — '+s.name+' (found you at '+s.f.toFixed(1)+' FM)');
 live.style.animation='none';void live.offsetWidth;live.style.animation='';}const knob=$('knob');let dragging=false,lastAngle=0;
 function pointerAngle(e){const r=knob.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2));
